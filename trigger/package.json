@@ -1,0 +1,29 @@
+{
+  "name": "@petgroom/trigger",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "dev": "trigger.dev dev",
+    "deploy": "trigger.dev deploy"
+  },
+  "dependencies": {
+    "@petgroom/shared": "workspace:*",
+    "@petgroom/db": "workspace:*",
+    "@petgroom/agent-customer": "workspace:*",
+    "@petgroom/agent-crm": "workspace:*",
+    "@petgroom/agent-scheduling": "workspace:*",
+    "@petgroom/agent-booking": "workspace:*",
+    "@petgroom/agent-notification": "workspace:*",
+    "@trigger.dev/sdk": "^4.5.8",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "trigger.dev": "^4.5.8",
+    "typescript": "^5.6.0",
+    "@types/node": "^22.10.0",
+    "vitest": "^4.1.10"
+  }
+}

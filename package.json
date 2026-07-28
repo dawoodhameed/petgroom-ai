@@ -1,0 +1,22 @@
+{
+  "name": "petgroom-ai",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Multi-tenant agentic AI booking platform for service businesses (first tenant: mobile dog grooming)",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "pnpm@10.27.0",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/agents/*
+  - packages/tools/*
+  - packages/shared
+  - trigger
+
+ignoredBuiltDependencies:
+  - esbuild

@@ -1,0 +1,17 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "."
+  },
+  "include": ["*.ts", "src"],
+  "references": [
+    { "path": "../packages/shared" },
+    { "path": "../packages/tools/database" },
+    { "path": "../packages/agents/customer" },
+    { "path": "../packages/agents/crm" },
+    { "path": "../packages/agents/scheduling" },
+    { "path": "../packages/agents/booking" },
+    { "path": "../packages/agents/notification" }
+  ]
+}
