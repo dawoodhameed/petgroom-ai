@@ -17,6 +17,7 @@
     "@petgroom/agent-scheduling": "workspace:*",
     "@petgroom/agent-booking": "workspace:*",
     "@petgroom/agent-notification": "workspace:*",
+    "@petgroom/tool-vapi": "workspace:*",
     "@trigger.dev/sdk": "^4.5.8",
     "zod": "^4.0.0"
   },

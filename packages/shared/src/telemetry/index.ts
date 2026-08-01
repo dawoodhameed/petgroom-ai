@@ -1,9 +1,12 @@
 import { trace, SpanStatusCode, type Span, type Attributes } from "@opentelemetry/api";
+import { getConfiguredTracerProvider } from "./init.js";
 
 const TRACER_NAME = "petgroom-ai";
 
+/** Prefers our own provider (see initTelemetry()) over the OTel API global registry, which a host process (e.g. Trigger.dev) may have already claimed. */
 export function getTracer() {
-  return trace.getTracer(TRACER_NAME);
+  const provider = getConfiguredTracerProvider();
+  return provider ? provider.getTracer(TRACER_NAME) : trace.getTracer(TRACER_NAME);
 }
 
 /** Span naming convention — keep every caller on this so traces are filterable by kind. */

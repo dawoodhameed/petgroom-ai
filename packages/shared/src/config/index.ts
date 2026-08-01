@@ -27,8 +27,20 @@ const platformEnvSchema = z.object({
 
   PUBLIC_API_BASE_URL: z.string().url(),
 
+  /** Shared secret Vapi echoes back on webhook requests so we can verify they're really from Vapi. */
+  VAPI_WEBHOOK_SECRET: z.string().min(1, "VAPI_WEBHOOK_SECRET is required"),
+
   OTEL_EXPORTER_OTLP_ENDPOINT: z.string().url().optional(),
   OTEL_SERVICE_NAME: z.string().default("petgroom-api"),
+
+  /**
+   * Same value as OTEL_EXPORTER_OTLP_ENDPOINT is meant to have, but under a name
+   * Trigger.dev's runtime doesn't overwrite — it rewrites OTEL_EXPORTER_OTLP_ENDPOINT
+   * itself inside every task run to route to its own collector, before any of our
+   * code executes. trigger/init.ts reads this one instead so worker-side spans
+   * (agent invocations, tool calls) reach our own collector, not Trigger.dev's.
+   */
+  WORKER_OTEL_ENDPOINT: z.string().url().optional(),
 
   REDIS_URL: z.string().optional(),
 });

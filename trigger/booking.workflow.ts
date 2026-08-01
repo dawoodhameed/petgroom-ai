@@ -132,6 +132,11 @@ export const bookingWorkflow = schemaTask({
       tenantId: tenant.tenantId,
       bookingId,
       customerId: crmAgentOutput.customerId,
+      customerName: form.name,
+      customerPhone: customerAgentOutput.normalizedPhone,
+      serviceName: catalogItem.name,
+      requestedDate: form.preferredDate,
+      requestedTime: form.preferredTime,
     });
 
     if (!confirmResult.ok) {

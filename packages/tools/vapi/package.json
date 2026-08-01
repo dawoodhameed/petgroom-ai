@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@petgroom/shared": "workspace:*",
+    "@petgroom/agent-core": "workspace:*",
     "zod": "^4.0.0"
   },
   "devDependencies": {

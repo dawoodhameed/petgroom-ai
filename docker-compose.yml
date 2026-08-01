@@ -20,6 +20,15 @@ services:
     volumes:
       - redis_data:/data
 
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    restart: unless-stopped
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "4318:4318" # OTLP HTTP receiver — what OTEL_EXPORTER_OTLP_ENDPOINT points at
+      - "16686:16686" # Jaeger UI — http://localhost:16686
+
   api:
     build:
       context: .
@@ -32,9 +41,12 @@ services:
     environment:
       MONGODB_URI: mongodb://mongodb:27017/petgroom_ai
       REDIS_URL: redis://redis:6379
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
     depends_on:
       mongodb:
         condition: service_healthy
+      jaeger:
+        condition: service_started
 
 volumes:
   mongodb_data:

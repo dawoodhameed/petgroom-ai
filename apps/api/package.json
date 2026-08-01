@@ -10,6 +10,7 @@
     "dev": "tsx watch src/server.ts",
     "start": "node dist/server.js",
     "seed": "tsx src/scripts/seed.ts",
+    "create-vapi-assistant": "tsx src/scripts/createVapiAssistant.ts",
     "clean": "rm -rf dist"
   },
   "dependencies": {

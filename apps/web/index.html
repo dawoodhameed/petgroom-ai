@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book a Grooming Appointment — Pawsome Mobile Grooming</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>Book a Grooming Appointment</h1>
+      <p class="subtitle">Tell us about you and your pet — we'll call to confirm a time.</p>
+
+      <form id="booking-form">
+        <fieldset>
+          <legend>Your details</legend>
+
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" required autocomplete="name" />
+
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+1 555 555 5555" />
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required autocomplete="email" />
+
+          <label for="address">Service address</label>
+          <input id="address" name="address" type="text" required autocomplete="street-address" />
+        </fieldset>
+
+        <fieldset>
+          <legend>Your pet</legend>
+
+          <label for="petName">Pet name</label>
+          <input id="petName" name="petName" type="text" required />
+
+          <label for="petType">Pet type</label>
+          <input id="petType" name="petType" type="text" required value="dog" />
+
+          <label for="breed">Breed (optional)</label>
+          <input id="breed" name="breed" type="text" />
+
+          <label for="petSize">Pet size (optional)</label>
+          <select id="petSize" name="petSize">
+            <option value="">Not sure</option>
+            <option value="small">Small</option>
+            <option value="medium">Medium</option>
+            <option value="large">Large</option>
+            <option value="xlarge">Extra large</option>
+          </select>
+        </fieldset>
+
+        <fieldset>
+          <legend>Appointment</legend>
+
+          <label for="packageId">Service</label>
+          <select id="packageId" name="packageId" required>
+            <option value="basic-bath-brush">Basic Bath &amp; Brush</option>
+            <option value="full-groom">Full Groom</option>
+          </select>
+
+          <label for="preferredDate">Preferred date</label>
+          <input id="preferredDate" name="preferredDate" type="date" required />
+
+          <label for="preferredTime">Preferred time</label>
+          <input id="preferredTime" name="preferredTime" type="time" required />
+
+          <label for="notes">Notes (optional)</label>
+          <textarea id="notes" name="notes" rows="3"></textarea>
+        </fieldset>
+
+        <button type="submit" id="submit-button">Request booking</button>
+      </form>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
