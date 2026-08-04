@@ -43,6 +43,11 @@ const platformEnvSchema = z.object({
   WORKER_OTEL_ENDPOINT: z.string().url().optional(),
 
   REDIS_URL: z.string().optional(),
+
+  /** All three optional together — LLM-specific tracing (prompts/completions/tokens/cost) is a nice-to-have, never a boot blocker. */
+  LANGFUSE_BASE_URL: z.string().url().optional(),
+  LANGFUSE_PUBLIC_KEY: z.string().optional(),
+  LANGFUSE_SECRET_KEY: z.string().optional(),
 });
 
 export type PlatformConfig = z.infer<typeof platformEnvSchema>;

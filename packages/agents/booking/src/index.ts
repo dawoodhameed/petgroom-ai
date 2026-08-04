@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { defineAgent, invokeAgent } from "@petgroom/agent-core";
+import { defineAgent, invokeAgent, type AgentTool } from "@petgroom/agent-core";
 import type { AgentResult, TenantContext } from "@petgroom/shared";
-import { calendarTools } from "@petgroom/tool-calendar";
-import { bookingRecordTools } from "@petgroom/tool-booking";
+import { createCalendarEventTool } from "@petgroom/tool-calendar";
+import { createBookingTool, updateBookingTool, cancelBookingTool } from "@petgroom/tool-booking";
 
 const addressSchema = z.object({
   raw: z.string(),
@@ -90,9 +90,27 @@ If action is "cancel":
 Only ever touch the booking/calendar identified by the ids you were given. Never guess an id.`,
   inputSchema,
   outputSchema,
-  tools: [...calendarTools, ...bookingRecordTools],
+  // Overridden per-call in runBookingAgent() below — every action gets only the tools its
+  // step of the prompt actually names. Never used as-is; kept non-empty so the definition
+  // isn't misleading about what this agent can do in general.
+  tools: [createBookingTool, createCalendarEventTool, updateBookingTool, cancelBookingTool],
   maxTurns: 10,
 });
+
+/**
+ * The prompt tells the model which tool(s) each action may call, but a prompt is a request,
+ * not a constraint — nothing stops the model from calling a tool it was told not to. This
+ * silently created orphaned Google Calendar events in practice: the "create" action's LLM
+ * call had createCalendarEvent available (from the agent's full tool list) and occasionally
+ * called it before any provider/schedule existed, well before the "schedule" action was ever
+ * reached. Restricting the actual MCP tool list per action closes that off at the source
+ * instead of relying on the model reading the prompt correctly.
+ */
+const TOOLS_BY_ACTION: Record<BookingAgentInput["action"], AgentTool<any, any>[]> = {
+  create: [createBookingTool],
+  schedule: [createCalendarEventTool, updateBookingTool],
+  cancel: [cancelBookingTool],
+};
 
 export async function runBookingAgent(
   input: BookingAgentInput,
@@ -100,5 +118,6 @@ export async function runBookingAgent(
   runId: string,
   traceId: string,
 ): Promise<AgentResult<BookingAgentOutput>> {
-  return invokeAgent(bookingAgentDefinition, { input, tenant, runId, traceId });
+  const def = { ...bookingAgentDefinition, tools: TOOLS_BY_ACTION[input.action] };
+  return invokeAgent(def, { input, tenant, runId, traceId });
 }

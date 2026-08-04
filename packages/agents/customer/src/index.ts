@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { defineAgent, invokeAgent } from "@petgroom/agent-core";
 import type { AgentResult, TenantContext } from "@petgroom/shared";
-import { geocodeAddressTool } from "@petgroom/tool-maps";
 import { checkDuplicateCustomerTool, normalizePhoneTool } from "./tools.js";
 
 const inputSchema = z.object({
@@ -44,9 +43,8 @@ Steps:
 1. Call normalizePhone on the phone number. If it comes back invalid, still produce your best-effort
    normalizedPhone (trimmed, digits preserved) but note the issue is not blocking — booking can proceed
    with a human following up on the phone number later.
-2. Call geocodeAddress on the address to resolve city/region/postalCode/country/lat/lng. If geocoding
-   fails, fall back to normalizedAddress = { raw: <the original address string> } with the other fields
-   omitted — never fabricate a city, region, or coordinates you don't have.
+2. Set normalizedAddress = { raw: <the original address string> }. Geocoding is disabled for now —
+   never fabricate a city, region, or coordinates.
 3. Call checkDuplicateCustomer with the normalized phone and the email (lowercased, trimmed) to determine
    isDuplicateCustomer and, if true, duplicateCustomerId.
 4. Lowercase and trim the email for normalizedEmail.
@@ -55,7 +53,7 @@ Return the structured result — do not decide whether to create or update a Hub
 yourself, that is the CRM Agent's responsibility.`,
   inputSchema,
   outputSchema,
-  tools: [checkDuplicateCustomerTool, normalizePhoneTool, geocodeAddressTool],
+  tools: [checkDuplicateCustomerTool, normalizePhoneTool],
   maxTurns: 8,
 });
 

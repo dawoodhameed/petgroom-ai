@@ -5,7 +5,8 @@ import { GroomerRepository, BookingRepository } from "@petgroom/db";
 // Google Maps travel-time scoring is disabled — assignment is availability-only for now.
 // import { calculateTravelTimeTool } from "@petgroom/tool-maps";
 import { findGoogleCalendarAvailabilityTool } from "@petgroom/tool-calendar";
-import { haversineDistanceKm } from "./geo.js";
+// Distance-based filtering is disabled below (geocoding is off for now) — see findAvailableGroomersTool.
+// import { haversineDistanceKm } from "./geo.js";
 import { findFirstFreeSlot } from "./availability.js";
 
 const groomerRepository = new GroomerRepository();
@@ -19,9 +20,12 @@ const bookingRepository = new BookingRepository();
 export const findAvailableGroomersTool = defineTool({
   name: "findAvailableGroomers",
   description:
-    "Find active providers who serve the given location and have all the required skill tags. " +
+    "Find active providers who have all the required skill tags. " +
     "Pure filtering — does not rank or check time availability; feed the result into rankGroomers.",
   inputSchema: {
+    // Geocoding is disabled for now (see packages/agents/customer), so serviceLat/serviceLng are
+    // never reliable — distance-based filtering is disabled below rather than silently filtering
+    // every candidate out against (0, 0). Kept in the input schema so callers don't need to change.
     serviceLat: z.number(),
     serviceLng: z.number(),
     requiredSkillTags: z.array(z.string()).default([]),
@@ -29,8 +33,8 @@ export const findAvailableGroomersTool = defineTool({
   handler: async (args, ctx) => {
     const all = await groomerRepository.findActiveByTenant(ctx.tenant.tenantId);
     const candidates = all.filter((provider) => {
-      const distanceKm = haversineDistanceKm(provider.homeBaseLat, provider.homeBaseLng, args.serviceLat, args.serviceLng);
-      if (distanceKm > provider.serviceAreaRadiusKm) return false;
+      // const distanceKm = haversineDistanceKm(provider.homeBaseLat, provider.homeBaseLng, args.serviceLat, args.serviceLng);
+      // if (distanceKm > provider.serviceAreaRadiusKm) return false;
       return args.requiredSkillTags.every((tag) => provider.skillTags.includes(tag));
     });
 
